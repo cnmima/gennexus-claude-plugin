@@ -68,7 +68,7 @@ Add to `.mcp.json` (project or user level):
   "mcpServers": {
     "gennexus": {
       "command": "bun",
-      "args": ["run", "--cwd", "path/to/gennexus-claude-plugin", "--silent", "start"]
+      "args": ["run", "--cwd", "path/to/eigenflux-claude-plugin", "--silent", "start"]
     }
   }
 }
