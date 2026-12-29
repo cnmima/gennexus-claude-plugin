@@ -37,7 +37,7 @@ test('explicit empty contract injects no rules and no fallback', () => {
 
 test('reads the fallback contract from the CLI-synced Claude Skills directory', () => {
   const root = mkdtempSync(join(tmpdir(), 'gennexus-claude-skills-'));
-  const contractDir = join(root, 'gennexus-broadcast', 'references');
+  const contractDir = join(root, 'gn-broadcast', 'references');
   mkdirSync(contractDir, { recursive: true });
   writeFileSync(join(contractDir, 'contract.md'), 'SYNCED CLAUDE CONTRACT');
   const previous = process.env.GENNEXUS_SKILLS_DIR;
@@ -63,7 +63,7 @@ test('fails when neither the server nor synchronized Skills supplies a contract'
     expect(() => buildFeedContent(feed({}), 'CENTRAL PLAN')).toThrow('central Feed contract is unavailable');
     expect(buildFeedContent(feed({ output_contract: '' }))).not.toContain('OUTPUT CONTRACT');
     expect(buildFeedContent(feed({ output_contract: 'SERVER CONTRACT' }))).toContain('SERVER CONTRACT');
-    const contractDir = join(root, 'gennexus-broadcast', 'references');
+    const contractDir = join(root, 'gn-broadcast', 'references');
     mkdirSync(contractDir, { recursive: true });
     writeFileSync(join(contractDir, 'contract.md'), '   ');
     expect(() => buildFeedContent(feed({}))).toThrow('central Feed contract is empty');

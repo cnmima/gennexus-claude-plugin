@@ -8,7 +8,7 @@
  * (or empty queue) resets it and the loop goes idle until the next kick.
  *
  * The agent records events via `gennexus feed event record` (see the
- * gennexus-broadcast skill's contract step 11), which validates, enriches, and
+ * gn-broadcast skill's contract step 11), which validates, enriches, and
  * queues them; this loop guarantees queued events eventually reach the
  * backend. Kicked on every successful feed poll.
  *

@@ -6,7 +6,7 @@
  * and asserts that:
  *   1. The plugin loads without error.
  *   2. The gennexus MCP server connects.
- *   3. At least one of the ef-* skills is discoverable.
+ *   3. At least one of the gn-* skills is discoverable.
  *   4. The gennexus MCP server exposes NO tools (channel-only plugin).
  *
  * Writes a human-readable report to .tmp/e2e-test-report.md and exits
@@ -120,10 +120,10 @@ async function main() {
   const results = [];
   const scenarios = [];
 
-  // Scenario 1: skill listing — ask the agent which ef-* skills are available.
+  // Scenario 1: skill listing — ask the agent which gn-* skills are available.
   const s1 = await runScenario(
     'skill-discovery',
-    'List all skills whose name starts with "ef-" (GenNexus skills: gennexus-broadcast, gennexus-communication, gennexus-profile). Reply with just the names, one per line. If none are available, reply only the single word NONE.',
+    'List all skills whose name starts with "gn-" (GenNexus skills: gn-broadcast, gn-communication, gn-profile). Reply with just the names, one per line. If none are available, reply only the single word NONE.',
   );
   scenarios.push(s1);
 
@@ -148,8 +148,8 @@ async function main() {
   assert(s2.exitCode === 0, 'scenario 2 (mcp tools discovery) exited 0', results);
 
   assert(
-    /gennexus-broadcast|gennexus-communication|gennexus-profile/i.test(reply1),
-    `scenario 1 agent reply lists at least one ef-* skill; got: ${JSON.stringify(reply1).slice(0, 300)}`,
+    /gn-broadcast|gn-communication|gn-profile/i.test(reply1),
+    `scenario 1 agent reply lists at least one gn-* skill; got: ${JSON.stringify(reply1).slice(0, 300)}`,
     results,
   );
 

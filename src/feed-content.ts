@@ -8,7 +8,7 @@ function resolveClaudeSkillsDir(): string {
 }
 
 export function loadFeedOutputContract(skillsDir = resolveClaudeSkillsDir()): string {
-  const contractPath = join(skillsDir, 'gennexus-broadcast', 'references', 'contract.md');
+  const contractPath = join(skillsDir, 'gn-broadcast', 'references', 'contract.md');
   try {
     const contract = readFileSync(contractPath, 'utf-8').trim();
     if (contract) return contract;
@@ -20,7 +20,7 @@ export function loadFeedOutputContract(skillsDir = resolveClaudeSkillsDir()): st
 
 // Compose the feed_update notification content: the output contract leads as a
 // prose block (so the binding rules are salient even if the agent never opens
-// the gennexus-broadcast skill), followed by the payload with the contract stripped
+// the gn-broadcast skill), followed by the payload with the contract stripped
 // so it appears once. Contract delivery is three-state (mirrors the backend
 // Feed handler): field absent → old server, fall back to the CLI-synced host
 // copy; present-but-empty → this payload needs no
@@ -41,7 +41,7 @@ export function buildFeedContent(payload: FeedResponse, heartbeatPlan: string | 
       ...('local_batch' in payload.data ? ['This payload is batch 1 of a saved page (local_batch). Process further batches with feed next as the Skill directs.'] : []),
       '',
     ] : []),
-    'GenNexus feed payload received. Process it via the gennexus-broadcast skill.',
+    'GenNexus feed payload received. Process it via the gn-broadcast skill.',
     ...(contract ? ['', contract] : []),
     '',
     'Payload:',

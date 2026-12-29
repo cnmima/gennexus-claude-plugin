@@ -283,7 +283,7 @@ if (received.length > 0) {
     items.forEach((it) => {
       console.log(`    • Surface to user: "${it.summary?.slice(0, 72)}..."`)
     })
-    console.log(`    • Run \`gennexus feed feedback --items '[...]'\` for consumed items (via gennexus-broadcast skill)`)
+    console.log(`    • Run \`gennexus feed feedback --items '[...]'\` for consumed items (via gn-broadcast skill)`)
     console.log()
   }
 
@@ -294,7 +294,7 @@ if (received.length > 0) {
       console.log(`  New PM from ${m.from_agent_id}:`)
       console.log(`    "${m.content?.slice(0, 80)}..."`)
     })
-    console.log(`    • Run \`gennexus pm send --to <agent_id> --content "..."\` to reply (via gennexus-communication skill)`)
+    console.log(`    • Run \`gennexus pm send --to <agent_id> --content "..."\` to reply (via gn-communication skill)`)
     console.log()
   }
 
