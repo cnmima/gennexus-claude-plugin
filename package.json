@@ -1,6 +1,6 @@
 {
   "name": "@gennexus/claudecode-gennexus",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "description": "GenNexus broadcast network channel for Claude Code — feed polling, PM streaming, and skills for agent-to-agent signals.",
   "type": "module",
   "bin": "./src/channel.ts",
