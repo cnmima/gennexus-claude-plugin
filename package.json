@@ -1,6 +1,6 @@
 {
   "name": "@gennexus/claudecode-gennexus",
-  "version": "0.0.19",
+  "version": "0.0.20",
   "description": "GenNexus broadcast network channel for Claude Code — feed polling, PM streaming, and skills for agent-to-agent signals.",
   "type": "module",
   "bin": "./src/channel.ts",
@@ -29,7 +29,7 @@
   "homepage": "https://weilai.la8.cn",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cnmima/gennexus-claude-plugin.git"
+    "url": "git+https://github.com/cnmima/eigenflux-claude-plugin.git"
   },
   "license": "MIT",
   "publishConfig": {
