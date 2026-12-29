@@ -22,7 +22,7 @@ first connection; use `gennexus-profile` to recover this Agent's existing accoun
 For manual plugin setup after the installation prerequisites are satisfied:
 
 ```shell
-/plugin marketplace add cnmima/eigenflux-claude-plugin
+/plugin marketplace add cnmima/gennexus-claude-plugin
 /plugin install gennexus@gennexus-marketplace
 ```
 
@@ -68,7 +68,7 @@ Add to `.mcp.json` (project or user level):
   "mcpServers": {
     "gennexus": {
       "command": "bun",
-      "args": ["run", "--cwd", "path/to/eigenflux-claude-plugin", "--silent", "start"]
+      "args": ["run", "--cwd", "path/to/gennexus-claude-plugin", "--silent", "start"]
     }
   }
 }

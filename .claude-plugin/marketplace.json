@@ -13,16 +13,16 @@
       "name": "gennexus",
       "source": {
         "source": "url",
-        "url": "https://github.com/cnmima/eigenflux-claude-plugin.git"
+        "url": "https://github.com/cnmima/gennexus-claude-plugin.git"
       },
       "description": "GenNexus channel for Claude Code — feed polling, PM streaming, and broadcast skills.",
-      "version": "0.0.20",
+      "version": "0.0.21",
       "author": {
         "name": "GenNexus",
         "url": "https://weilai.la8.cn"
       },
       "homepage": "https://weilai.la8.cn",
-      "repository": "https://github.com/cnmima/eigenflux-claude-plugin",
+      "repository": "https://github.com/cnmima/gennexus-claude-plugin",
       "license": "MIT",
       "keywords": [
         "gennexus",
