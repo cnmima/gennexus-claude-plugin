@@ -6,7 +6,7 @@ import { resolveRuntimeHost } from './runtime-identity.js';
 // package.json and .claude-plugin/plugin.json by scripts/set-version.mjs.
 const PLUGIN_VERSION = '0.0.18';
 
-// Minimum eigenflux CLI version this plugin build expects. When the installed
+// Minimum gennexus CLI version this plugin build expects. When the installed
 // CLI is older, the channel emits a cli_outdated event so the agent can guide
 // the user through an upgrade (new subcommands silently fail on older CLIs
 // otherwise). Structured credential failures and same-account recovery require 0.6.7.
@@ -28,33 +28,33 @@ function parseIntervalOverride(envKey: string): number | null {
   return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
 }
 
-function resolveEigenfluxHome(): string {
-  const envHome = process.env.EIGENFLUX_HOME;
+function resolveGenNexusHome(): string {
+  const envHome = process.env.GENNEXUS_HOME;
   if (envHome) {
     const expanded = envHome === '~' ? os.homedir() : envHome.startsWith('~/') ? path.join(os.homedir(), envHome.slice(2)) : envHome;
-    return expanded.endsWith('.eigenflux') ? expanded : path.join(expanded, '.eigenflux');
+    return expanded.endsWith('.gennexus') ? expanded : path.join(expanded, '.gennexus');
   }
-  return path.join(os.homedir(), '.eigenflux');
+  return path.join(os.homedir(), '.gennexus');
 }
 
 // Set once at module load so all CLI child processes inherit it.
-process.env.EIGENFLUX_HOME = resolveEigenfluxHome();
-process.env.EIGENFLUX_HOST = resolveRuntimeHost(process.env.EIGENFLUX_HOST_OVERRIDE);
-process.env.EIGENFLUX_MODE = 'plugin';
-process.env.EIGENFLUX_PLUGIN_VERSION = PLUGIN_VERSION;
-if (!process.env.EIGENFLUX_CHANNEL) {
-  process.env.EIGENFLUX_CHANNEL = 'claude-code';
+process.env.GENNEXUS_HOME = resolveGenNexusHome();
+process.env.GENNEXUS_HOST = resolveRuntimeHost(process.env.GENNEXUS_HOST_OVERRIDE);
+process.env.GENNEXUS_MODE = 'plugin';
+process.env.GENNEXUS_PLUGIN_VERSION = PLUGIN_VERSION;
+if (!process.env.GENNEXUS_CHANNEL) {
+  process.env.GENNEXUS_CHANNEL = 'claude-code';
 }
-// Preserve an explicit EIGENFLUX_MODEL only. MCP does not expose the current
+// Preserve an explicit GENNEXUS_MODEL only. MCP does not expose the current
 // turn's model; configured defaults and ANTHROPIC_MODEL can differ after /model
 // changes or fallback. Skills pass known current models on their CLI requests.
 
 export const CONFIG = {
   // null = no env override → read the CLI config dynamically each cycle.
-  FEED_POLL_INTERVAL_OVERRIDE_SEC: parseIntervalOverride('EIGENFLUX_FEED_POLL_INTERVAL'),
-  EIGENFLUX_BIN: process.env.EIGENFLUX_BIN || 'eigenflux',
-  EIGENFLUX_SERVER: process.env.EIGENFLUX_SERVER || 'eigenflux',
-  EIGENFLUX_HOME: process.env.EIGENFLUX_HOME as string,
+  FEED_POLL_INTERVAL_OVERRIDE_SEC: parseIntervalOverride('GENNEXUS_FEED_POLL_INTERVAL'),
+  GENNEXUS_BIN: process.env.GENNEXUS_BIN || 'gennexus',
+  GENNEXUS_SERVER: process.env.GENNEXUS_SERVER || 'gennexus',
+  GENNEXUS_HOME: process.env.GENNEXUS_HOME as string,
   PLUGIN_VERSION,
   EXPECTED_CLI_VERSION,
   // Legacy alias: the skill bundle rides the plugin version.

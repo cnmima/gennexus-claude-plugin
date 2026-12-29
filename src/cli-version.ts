@@ -5,21 +5,21 @@
  * All logging goes to stderr (stdout reserved for MCP stdio transport).
  */
 
-import { execEigenflux, type CliResult, type ExecOptions } from './cli-executor.js';
+import { execGenNexus, type CliResult, type ExecOptions } from './cli-executor.js';
 
 export type ExecFn = <T>(bin: string, args: string[], options?: ExecOptions) => Promise<CliResult<T>>;
 
 /**
- * Read the installed CLI version via `eigenflux version` (its JSON output
+ * Read the installed CLI version via `gennexus version` (its JSON output
  * includes `cli_version`). Returns null when the CLI is missing or the
  * version is unreadable.
  */
 export async function getInstalledCliVersion(
-  eigenfluxBin: string,
-  exec: ExecFn = execEigenflux
+  gennexusBin: string,
+  exec: ExecFn = execGenNexus
 ): Promise<string | null> {
   try {
-    const result = await exec<{ cli_version?: string }>(eigenfluxBin, ['version']);
+    const result = await exec<{ cli_version?: string }>(gennexusBin, ['version']);
     if (result.kind === 'success' && typeof result.data?.cli_version === 'string') {
       return result.data.cli_version;
     }

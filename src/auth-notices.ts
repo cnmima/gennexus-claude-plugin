@@ -16,7 +16,7 @@ function hasIdentity(fields: Record<string, unknown>): boolean {
 
 export function authenticationUnavailable(stderr: string): boolean {
   const fields = finalNotice(stderr);
-  return fields !== null && fields.schema_version === 'eigenflux_auth_unavailable.v1' &&
+  return fields !== null && fields.schema_version === 'gennexus_auth_unavailable.v1' &&
     fields.status === 'auth_unavailable' && fields.checks_blocked === true &&
     fields.login_required === false && fields.retryable === true && hasIdentity(fields);
 }
@@ -24,7 +24,7 @@ export function authenticationUnavailable(stderr: string): boolean {
 /** Preserve instructions and owner_action from the CLI without inventing login commands. */
 export function authRequiredNotice(stderr: string): Record<string, unknown> | null {
   const fields = finalNotice(stderr);
-  return fields !== null && fields.schema_version === 'eigenflux_auth_required.v1' &&
+  return fields !== null && fields.schema_version === 'gennexus_auth_required.v1' &&
     fields.status === 'auth_required' && fields.checks_blocked === true &&
     fields.notification_required === true && hasIdentity(fields) ? fields : null;
 }

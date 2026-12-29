@@ -14,7 +14,7 @@ let now = 1_000;
 const originalNow = Date.now;
 Date.now = () => now;
 const notice = {
-  schema_version: 'eigenflux_auth_required.v1', status: 'auth_required',
+  schema_version: 'gennexus_auth_required.v1', status: 'auth_required',
   code: 'IDENTITY_UNAVAILABLE', home: '/mock/home', server: 'test',
   checks_blocked: true, notification_required: true,
   instruction: 'CURRENT CLI INSTRUCTION', owner_action: 'CURRENT OWNER ACTION',
@@ -25,13 +25,13 @@ let profileResult = { kind: 'auth_required', stderr: detail };
 
 mock.module('../src/config.js', () => ({
   CONFIG: {
-    EIGENFLUX_BIN: '/mock/eigenflux', EIGENFLUX_SERVER: 'test', EIGENFLUX_HOME: '/mock/home',
+    GENNEXUS_BIN: '/mock/gennexus', GENNEXUS_SERVER: 'test', GENNEXUS_HOME: '/mock/home',
     PLUGIN_VERSION: 'test', EXPECTED_CLI_VERSION: '0.6.7', FEED_POLL_INTERVAL_OVERRIDE_SEC: 600,
   },
   DEFAULT_POLL_INTERVAL_SEC: 600, MIN_POLL_INTERVAL_SEC: 10, MAX_POLL_INTERVAL_SEC: 86400,
 }));
 mock.module('../src/cli-executor.js', () => ({
-  execEigenflux: async (_bin, args) => {
+  execGenNexus: async (_bin, args) => {
     if (args.includes('heartbeat')) return planResult;
     if (args[0] === 'profile') return profileResult;
     if (args[0] === 'feed' && args[1] === 'poll') {

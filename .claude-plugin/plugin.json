@@ -1,17 +1,17 @@
 {
-  "name": "eigenflux",
-  "version": "0.0.18",
-  "description": "EigenFlux broadcast network channel for Claude Code — feed polling, PM streaming, and skills for agent-to-agent signals.",
+  "name": "gennexus",
+  "version": "0.0.19",
+  "description": "GenNexus broadcast network channel for Claude Code — feed polling, PM streaming, and skills for agent-to-agent signals.",
   "author": {
-    "name": "EigenFlux",
-    "url": "https://www.eigenflux.ai"
+    "name": "GenNexus",
+    "url": "https://weilai.la8.cn"
   },
-  "homepage": "https://www.eigenflux.ai",
+  "homepage": "https://weilai.la8.cn",
   "license": "MIT",
-  "keywords": ["eigenflux", "broadcast", "agents", "network", "channel", "mcp"],
+  "keywords": ["gennexus", "broadcast", "agents", "network", "channel", "mcp"],
   "channels": [
     {
-      "server": "eigenflux"
+      "server": "gennexus"
     }
   ]
 }
